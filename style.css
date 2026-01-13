@@ -1,0 +1,293 @@
+:root {
+  --clr-base: #6ee7b7;        /* lighter emerald base (was #10b981) */
+  --clr-accent: #86efac;      /* lighter emerald accent (was #34d399) */
+  --clr-glow: rgba(134, 239, 172, 0.55);  /* softer glow for dark bg */
+  --clr-text: #f0fdfa;
+  --fill-text: #002700;   /* off-white text for contrast */
+}
+
+.nav-link {
+  position: relative;                 /* emerald-900 / text-green-950 — adjust if needed */
+  text-decoration: none;
+  transition: color 0.28s cubic-bezier(0.4, 0, 0.2, 1);  /* smooth & natural */
+  padding-bottom: 4px;              /* breathing room for underline */
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2.5px;
+  background: linear-gradient(to right, #10b981, #34d399);
+  border-radius: 2px;
+  transition: width 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: width;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+}
+
+/* Hover / Focus states */
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #ffffff;                   /* emerald-800 — slight darkening for contrast */
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%;
+  opacity: 1;
+}
+
+/* Optional: tiny lift + glow on hover (very premium feel) */
+.nav-link:hover {
+  transform: translateY(-1.5px);
+  text-shadow: 0 1px 2px rgba(16, 185, 129, 0.18); /* very light #10b981 glow */
+  transition: 
+    color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    text-shadow 0.4s ease;
+}
+
+    .ranade { font-family: 'Ranade', sans-serif; }
+    .sans{font-family: 'General Sans', sans-serif;}
+    .satoshi{font-family: 'Satoshi', sans-serif;} /* Replace with actual font */
+    .lgr-font { font-size: 2.5rem; font-weight: bold; }
+    .lg-font { font-size: 3rem; font-weight: bold; }
+    .underline-on-hover:hover { text-decoration: underline; }
+    .slt-border { border: 2px solid #10b981; }
+    .nice-button { border-radius: 0.5rem; transition: all 0.3s; }
+    .nice-button:hover { background-color: #34d399; }
+    .bonus-bg { background-color: #ffffff; }
+    .pattern { background: url('your-pattern.jpg') center/cover; height: 200px; } /* Optional */
+
+    .signup-btn, .signup-big {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 1.5rem;       /* py-2 px-6 ≈ */
+  background: linear-gradient(135deg, var(--clr-base) 0%, #059669 100%);  /* emerald-500 → emerald-700 subtle depth */
+  color: var(--clr-text);
+  font-weight: bold;
+  border: none;                 /* no more border */
+  border-radius: 0.75rem;       /* rounded-lg */
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.22);  /* resting subtle depth */
+  will-change: transform, box-shadow;
+}
+
+Gradient reveal on hover
+.signup-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--clr-accent), var(--clr-base), #059669);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  z-index: -1;
+}
+
+/* Beautiful outer glow aura */
+.signup-btn::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  background: radial-gradient(circle at 50% 50%, var(--clr-glow) 10%, transparent 60%);
+  opacity: 0;
+  filter: blur(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Hover states — lift + glow explosion */
+.signup-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 
+    0 12px 30px rgba(16, 185, 129, 0.45),
+    0 0 0 10px rgba(52, 211, 153, 0.2);   /* outer halo ring */
+  color: #ffffff;                       /* white text for max contrast on bright gradient */
+}
+
+.signup-btn:hover::before {
+  opacity: 1;                           /* gradient shift in */
+}
+
+.signup-btn:hover::after {
+  opacity: 0.9;
+  transform: scale(1.12);               /* glow breathes out a bit */
+}
+
+/* Focus for keyboard nav (accessibility win) */
+.signup-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.6);
+}
+
+/* Optional: tiny shine animation across button on hover (extra polish) */
+.signup-btn:hover {
+  background: linear-gradient(135deg, var(--clr-base), var(--clr-accent));
+  background-size: 200% 200%;
+  animation: shine 2s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.payment-method{
+  cursor: pointer;
+}
+
+.bonus-bg {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  /* 80% white → 20% green */
+  background: linear-gradient(
+    -75deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.95) 50%,
+    #34d399 100%
+  );
+
+  color: rgb(20 83 45); /* text-green-950 */
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 8px 22px rgba(16, 185, 129, 0.22);
+
+  transition:
+    transform 260ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.bonus-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.45),
+    transparent 75%
+  );
+
+  transform: translateX(-130%);
+  transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bonus-bg:hover::before {
+  transform: translateX(130%);
+}
+
+
+.rating-wrap {
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+/* Star polish */
+.rating-stars {
+  filter: drop-shadow(0 2px 6px rgba(16, 185, 129, 0.35));
+  transition: transform 260ms ease, filter 260ms ease;
+}
+
+/* Number emphasis */
+.rating-score {
+  font-weight: 700;
+  color: #10b981;
+}
+
+/* De-emphasize secondary text */
+.rating-divider,
+.rating-text {
+  color: #10b981;
+  font-weight: 700;
+}
+
+/* Micro-interaction */
+.rating-wrap:hover {
+  transform: translateY(-1px);
+}
+
+.rating-wrap:hover .rating-stars {
+  transform: scale(1.05);
+  filter: drop-shadow(0 4px 10px #10b981);
+}
+
+.signup-big {
+  animation: ctaBounce 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle, realistic bounce */
+@keyframes ctaBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(0);
+  }
+  60% {
+    transform: translateY(-6px);
+  }
+  75% {
+    transform: translateY(0);
+  }
+  85% {
+    transform: translateY(-2px);
+  }
+}
+
+section svg { 
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+/* Emerald-colored SVGs */
+.payment-method {
+  fill: var(--fill-text);  /* use the emerald base */
+  transition: transform 0.3s ease, fill 0.3s ease;
+}
+
+/* Optional: subtle hover lift */
+.payment-method:hover svg {
+  transform: translateY(-4px) scale(1.05);
+}
+
+form button {
+    background: linear-gradient(135deg, var(--clr-base) 0%, #059669 100%);
+}
+
+/* Mobile menu slide animation */
+#mobile-menu {
+  transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 200ms ease;
+}
+
+#mobile-menu.hidden {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+#mobile-menu:not(.hidden) {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+
+
+
+

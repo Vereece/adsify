@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsify</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&f[]=ranade@400&f[]=general-sans@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Add your custom CSS for ranade, lgr-font, etc. here if needed -->
+</head>
+<body class="bg-emerald-900 text-white min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="px-4 py-6">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <img src="/img/logo.png" alt="Adsify Logo" class="h-14">
+        <p class="satoshi text-green-400 text-2xl">adsify</p>
+      </div>
+
+      <a href="/" class="ranade text-sm underline-on-hover">
+        Back to Home
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 flex items-center justify-center px-6 py-12">
+
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 md:p-10">
+
+      <!-- Heading -->
+      <div class="text-center mb-8">
+        <h1 class="sans text-3xl font-bold text-green-950 mb-2">
+          Welcome back
+        </h1>
+        <p class="ranade text-green-950 opacity-80">
+          Sign in to continue earning
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form class="space-y-5">
+
+        <div>
+          <label class="ranade text-sm text-green-950 block mb-1">
+            Email Address
+          </label>
+          <input
+            type="email"
+            placeholder="you@example.com"
+            class="w-full px-4 py-3 rounded-lg border border-green-300
+                   focus:border-green-400 focus:ring-1 focus:ring-green-400
+                   outline-none transition text-green-950"
+          >
+        </div>
+
+        <div>
+          <label class="ranade text-sm text-green-950 block mb-1">
+            Password
+          </label>
+          <input
+            type="password"
+            placeholder="••••••••"
+            class="w-full px-4 py-3 rounded-lg border border-green-300
+                   focus:border-green-400 focus:ring-1 focus:ring-green-400
+                   outline-none transition text-green-950"
+          >
+        </div>
+
+        <!-- Remember / Forgot -->
+        <div class="flex items-center justify-between text-sm">
+          <label class="flex items-center gap-2 ranade text-green-950">
+            <input type="checkbox" class="accent-green-400">
+            Remember me
+          </label>
+
+          <a href="/forgot-password" class="ranade underline-on-hover text-green-950">
+            Forgot password?
+          </a>
+        </div>
+
+        <!-- CTA -->
+        <button
+          type="submit"
+          class="w-full mt-2 py-4 bg-gradient-to-r from-green-400 to-emerald-400
+                 text-green-950 ranade font-bold text-lg rounded-xl
+                 transition transform hover:scale-[1.02] active:scale-95"
+        >
+          Sign In
+        </button>
+
+      </form>
+
+      <!-- Divider -->
+      <div class="flex items-center gap-3 my-8">
+        <span class="flex-1 h-px bg-green-200"></span>
+        <span class="ranade text-sm text-green-950 opacity-70">or</span>
+        <span class="flex-1 h-px bg-green-200"></span>
+      </div>
+
+      <!-- Social sign in -->
+      <div class="space-y-3">
+        <button
+          class="w-full py-3 border border-green-300 rounded-lg
+                 text-green-950 ranade font-bold
+                 transition hover:bg-green-50"
+        >
+          Continue with Google
+        </button>
+
+        <button
+          class="w-full py-3 border border-green-300 rounded-lg
+                 text-green-950 ranade font-bold
+                 transition hover:bg-green-50"
+        >
+          Continue with Apple
+        </button>
+      </div>
+
+      <!-- Footer text -->
+      <p class="ranade text-sm text-green-950 text-center mt-8 opacity-80">
+        Don’t have an account?
+        <a href="/signup.html" class="font-bold underline-on-hover">
+          Sign up
+        </a>
+      </p>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 text-sm ranade opacity-70">
+    © 2026 Adsify. All rights reserved.
+  </footer>
+
+</body>
